@@ -1,6 +1,6 @@
 # STM32F407 Industrial Gateway
 
-基于 STM32F407ZGT6 的工业网关学习项目，包含 FreeRTOS 应用程序、独立 Bootloader 和 OTA 升级相关工具。应用程序包含 CAN 数据处理、OneNet 数据上报，以及通过 W25Q64 存储升级固件的代码。
+基于 STM32F407ZGT6 的工业网关项目，包含 FreeRTOS 应用程序、独立 Bootloader 和 OTA 升级工具。应用程序集成 CAN 节点监测、OneNET 数据上报和基于 LVGL 的 240×240 LCD 实时监测界面，并通过 SPI3 DMA 刷新显示数据。
 
 ## 项目组成
 
@@ -8,7 +8,7 @@
 App/                         STM32 应用程序
   Core/                      外设初始化、中断和 FreeRTOS 任务
   Drivers/                   HAL、CMSIS 和用户驱动
-  Middlewares/               FreeRTOS 等中间件
+  Middlewares/               FreeRTOS、LVGL 等中间件
   MDK-ARM/APP_TWO.uvprojx    应用程序 Keil 工程
   ESP8266Bridge/             ESP-01S TCP/UART 桥接程序
   WebOTA/                    OTA 网页及 API 说明
