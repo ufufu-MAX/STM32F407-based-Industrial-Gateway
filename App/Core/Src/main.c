@@ -34,6 +34,7 @@
 #include "uart.h"
 #include "W25Q64.h"
 #include "can_task.h"
+#include "TFT.h"
 
 /* USER CODE END Includes */
 
@@ -77,7 +78,10 @@ void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi)
 	 BaseType_t xHigherPriorityTaskWoken = pdFALSE;
      xTaskNotifyFromISR(SPI_TaskHandle,SPI_DMA_BIT,eSetBits,&xHigherPriorityTaskWoken);// 写入w25q通知
      portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
-	 } 
+	 }
+     else if(hspi->Instance == SPI3){
+         TFT_SPI_TxCpltCallback();
+     }
 }
 
 void HAL_SPI_ErrorCallback(SPI_HandleTypeDef *hspi)
@@ -89,6 +93,10 @@ void HAL_SPI_ErrorCallback(SPI_HandleTypeDef *hspi)
         xTaskNotifyFromISR(SPI_TaskHandle,SPI_DMA_ERROR_BIT,eSetBits,&xHigherPriorityTaskWoken);
 
         portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+    }
+    else if(hspi->Instance == SPI3)
+    {
+        TFT_SPI_ErrorCallback();
     }
 }
 
@@ -185,6 +193,8 @@ int main(void)
   MX_SPI1_Init();
   MX_I2C1_Init();
   MX_CRC_Init();
+  MX_SPI2_Init();
+  MX_SPI3_Init();
   /* USER CODE BEGIN 2 */
   // HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13,GPIO_PIN_RESET);
   System_Init();

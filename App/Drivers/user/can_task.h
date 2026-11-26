@@ -59,6 +59,11 @@ extern volatile uint32_t Can_Tx_Reject_Count;
 
 extern volatile uint8_t Can_Node1_DataValid;
 extern volatile uint8_t Can_Node2_DataValid;
+extern volatile uint8_t Can_Node1_Online;
+extern volatile uint8_t Can_Node2_Online;
+extern volatile uint8_t Can_Node1_Range_Alarm;
+extern volatile uint8_t Can_Node2_Range_Alarm;
+extern volatile uint8_t Can_BusOff_Active;
 extern volatile int16_t Can_Node1_Temperature;
 extern volatile uint16_t Can_Node1_Humidity_x100;
 extern volatile uint16_t Can_Node1_Voltage_mV;

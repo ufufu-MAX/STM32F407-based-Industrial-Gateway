@@ -1,0 +1,22 @@
+# Keil build output
+/MDK-ARM/APP_TWO/
+/MDK-ARM/*.log
+/MDK-ARM/*.lst
+/MDK-ARM/*.uvguix.*
+
+# Local/temporary workspaces
+/.codex_work/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Common editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
+*.tmp
+*.bak
+*.Bak

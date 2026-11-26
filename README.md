@@ -21,9 +21,10 @@ Bootloader/                  Bootloader 工程
 
 ## 功能概览
 
-- **CAN 与 FreeRTOS**：应用程序使用任务处理 CAN 数据，具体实现位于 `App/Drivers/user/`。
+- **CAN 与 FreeRTOS**：应用程序使用 FreeRTOS 任务、队列和任务通知处理 CAN 数据，支持硬件过滤、节点心跳监测和接收异常统计，具体实现位于 `App/Drivers/user/can_task.c`。
 - **OneNet 上报**：应用程序包含 MQTT 连接和数据上报代码；设备参数使用占位值，需自行配置。
 - **OTA 升级**：应用程序接收固件并写入 W25Q64；Bootloader 包含镜像校验、安装、备份和回滚相关逻辑。
+- **LCD 监测界面**：应用程序使用 LVGL 驱动 240×240 SPI 彩屏，显示 CAN 状态、双节点数据和异常状态；像素数据通过 SPI3 DMA 刷新，当前驱动采用 ST7789 初始化序列。
 - **ESP8266 桥接**：ESP-01S 在局域网中转发 TCP 和 UART 数据，接线及测试方法见 [ESP8266Bridge README](App/ESP8266Bridge/README.md)。
 - **网页端**：`App/WebOTA/` 提供 OTA 页面和 API 约定，具体依赖见 [WebOTA README](App/WebOTA/README.md)。网页和桥接程序的协议与部署方式需要分别核对，不能直接假定两者可以配合使用。
 
@@ -93,6 +94,21 @@ USART1 配置为 115200、8N1。ESP-01S 的 EN/CH_PD 保持高电平；GPIO0 在
 | PC13 | GPIO 输出，实际连接设备以开发板原理图为准 |
 
 OneNet 代码通过 USART2 发送 AT 指令，串口配置为 115200、8N1。模块型号和供电接法应以实际使用的硬件为准；I²C 上拉电阻也需根据实际电路配置。
+
+### 240×240 LCD
+
+| LCD 信号 | STM32 引脚 | 说明 |
+| --- | --- | --- |
+| SCK | PB3 | SPI3_SCK |
+| MOSI / SDA | PB5 | SPI3_MOSI |
+| CS | PG11 | 软件控制片选 |
+| DC | PG12 | 命令 / 数据选择 |
+| RST | PG13 | LCD 复位 |
+| BL | PG14 | 背光控制 |
+| GND | GND | 共地 |
+| VCC | 3.3 V | 按屏幕模块规格供电 |
+
+应用代码按 ST7789、240×240、零偏移编写。购买或接线前应核对屏幕控制器型号、模块分辨率及 RGB565 字节序，实际显示效果仍需上板验证。
 
 ## 编译与烧录
 

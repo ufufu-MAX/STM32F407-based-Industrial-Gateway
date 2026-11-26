@@ -47,7 +47,9 @@ list. The bridge listens on TCP port `8266` and accepts one client at a time.
 Reset STM32, then run:
 
 ```powershell
-python App/ESP8266Bridge/tools/tcp_bridge_probe.py --host 192.168.1.88
+& 'C:\Users\nice\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' `
+  'E:\keil5\F407ZGT6\APP_TWO\ESP8266Bridge\tools\tcp_bridge_probe.py' `
+  --host 192.168.1.88
 ```
 
 Replace the address with the ESP address. The probe sends two deliberately bad

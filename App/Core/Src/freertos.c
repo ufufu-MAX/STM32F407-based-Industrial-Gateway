@@ -29,6 +29,7 @@
 #include "W25Q64.h"
 #include "can_task.h"
 #include "OneNet.h"
+#include "TFT.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -122,12 +123,13 @@ void MX_FREERTOS_Init(void) {
   xTaskCreate(W25Q_WritrBINTask,"WriteBINTask",256,NULL,osPriorityBelowNormal,&SPI_TaskHandle);
   xTaskCreate(OTA_Receive_Task,"OTA",128,NULL,osPriorityBelowNormal + 2,&Uart_TaskHandle);
   xTaskCreate(LED,"Task1",128,NULL,osPriorityLow7,NULL);// 呼吸灯任务，优先级最低，测试所有任务是否均被调度
+  xTaskCreate(TFT_Task,"TFT",512,NULL,tskIDLE_PRIORITY + 1,NULL);
   if(Can_Task_Init(osPriorityBelowNormal + 1, osPriorityBelowNormal) != pdPASS){
     Error_Handler();
   }
-  if(OneNet_Task_Init(ONENET_TASK_PRIORITY) != pdPASS){
-    Error_Handler();
-  }
+  //if(OneNet_Task_Init(ONENET_TASK_PRIORITY) != pdPASS){
+    //Error_Handler();
+  //}
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
